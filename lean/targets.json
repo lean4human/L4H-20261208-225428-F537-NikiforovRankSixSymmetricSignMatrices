@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-225428-F537-NikiforovRankSixSymmetricSignMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether $S_6$ is empty, as asked in Question 2.20. The registered proposition is that there exists a matrix in $S_6$.",
+          "title": "Existence of rank-six symmetric sign matrices (Nikiforov’s Question 2.20)",
+          "value": "This decides whether any finite real symmetric sign matrix can attain the bound $\\sigma_6(A)\\le n/\\sqrt{6}$. Such a matrix would also attain $n\\sqrt{6}$ in the rank-six Ky Fan bound by equality in the Cauchy–Schwarz inequality for the first six singular values."
+        },
+        "zh": {
+          "statement": "问题 2.20 询问 $S_6$ 是否为空。登记命题为 $S_6$ 中存在矩阵。",
+          "title": "秩为六的对称符号矩阵的存在性（尼基福罗夫问题 2.20）",
+          "value": "该问题判定有限阶实对称符号矩阵能否达到上界 $\\sigma_6(A)\\le n/\\sqrt{6}$。由前六个奇异值的柯西–施瓦茨不等式取等条件，这类矩阵也恰好达到 Ky Fan 6-范数的上界 $n\\sqrt{6}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "arXiv:1502.00359v1, §2.4, Question 2.20, printed and PDF p. 9. The definition and Proposition 2.14 are on p. 8. Problem 2.16 on p. 8 asks for all ranks with nonempty classes.",
+        "path": "README.md",
+        "prior_credit": "Vladimir Nikiforov posed Question 2.20 in 2015 and restated it as Question 3.12 in arXiv:1510.02850v2. TrureTuring contributors established the nonexistence result in Lean using a spectral reduction and an exhaustive check of normalized cores.",
+        "revision": "33f32a4a765cff85718fe5b9ae2ea32fe7235b25",
+        "sha256": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6"
+      },
+      "state": "preparing",
+      "target_digest": "edca39ad9bb5924041b5ed3479cc6f8e74e96917d8531281ba94f1adb4e723c2"
+    }
+  }
 }
