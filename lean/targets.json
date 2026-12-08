@@ -24,6 +24,30 @@
           "value": "该问题判定有限阶实对称符号矩阵能否达到上界 $\\sigma_6(A)\\le n/\\sqrt{6}$。由前六个奇异值的柯西–施瓦茨不等式取等条件，这类矩阵也恰好达到 Ky Fan 6-范数的上界 $n\\sqrt{6}$。"
         }
       },
+      "review": {
+        "boundary_cases": "At n < 6, including n = 0, the rank bound excludes a witness. The source admits n = 6 and every larger finite order at the level of quantification. Diagonal entries have the same two sign options as other entries.",
+        "correspondence": {
+          "conclusion": "Determine whether S₆ is empty. The registered proposition asserts S₆ nonempty.",
+          "correspondence": "For a square real matrix, conjugate transpose is transpose and the indexed Hermitian eigenvalues of AᵀA include multiplicities. Positive semidefiniteness makes these eigenvalues nonnegative. The kernels of AᵀA and A coincide by the squared Euclidean norm, and an orthonormal eigenbasis then identifies their common rank with the count of nonzero singular values. Every sign entry has square one, so a flat rank-six spectrum satisfies 6s² = tr(AᵀA) = n² and s = n/√6. Conversely, Proposition 2.14 gives the six equal positive singular values and hence rank six for each member of S₆.",
+          "definitions": "Sₖ consists of symmetric sign matrices with kth largest singular value equal to n/√k.",
+          "hypotheses": "Finite real square matrices of any order n ≥ 6, with symmetry and each entry equal to +1 or −1.",
+          "reviewer": "site-review-GfErgIog9-zdniJsT1cDpGo-GXscOCmiy2lVk4xum_A",
+          "scope": "The target is precisely the rank-six existence decision. The all-rank classification in Problem 2.16, the rank-ten case next to Question 2.20, and the graph Ky Fan Conjecture 4.7 are separate. Question 3.12 of arXiv:1510.02850v2, pp. 25–26, repeats the rank-six decision.",
+          "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1 (2 February 2015), §2.4, definition and Proposition 2.14 on p. 8 and Question 2.20 on p. 9. “Is S₆ empty?” https://arxiv.org/html/1502.00359v1#S2.Thmtheorem20"
+        },
+        "dependencies": "Proposition 2.14, the spectral theorem for real symmetric matrices, rank-nullity and the trace of the Gram matrix. In Lean the target uses Matrix.IsSymm, Matrix.rank, Mathlib positive semidefiniteness and Real.sqrt.",
+        "domains": "Finite natural orders, square matrices over ℝ indexed on both axes by Fin n, and a common positive real singular value.",
+        "evidence": {
+          "audit_sha256": "a5dffa0d809dc76b683f0f732ea7ede398acebf96c2b1e846fa16b5cc0cb9f45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e4b99a69c90d12bc14ee7be668b3bfc0a793035e9af4de5f8c80f35192692e9"
+        },
+        "nonvacuity": "The comparison class is substantive. For example, symmetric sign matrices of rank six exist: 2I − J of order six has eigenvalues 2 with multiplicity five and −4 with multiplicity one and therefore misses the flatness requirement.",
+        "preparer": "site-publication-33f32a4a765cff85718fe5b9ae2ea32fe7235b25",
+        "reviewer": "site-review-GfErgIog9-zdniJsT1cDpGo-GXscOCmiy2lVk4xum_A",
+        "source_sha256": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6",
+        "target_digest": "edca39ad9bb5924041b5ed3479cc6f8e74e96917d8531281ba94f1adb4e723c2"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "33f32a4a765cff85718fe5b9ae2ea32fe7235b25",
         "sha256": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "edca39ad9bb5924041b5ed3479cc6f8e74e96917d8531281ba94f1adb4e723c2"
     }
   }
