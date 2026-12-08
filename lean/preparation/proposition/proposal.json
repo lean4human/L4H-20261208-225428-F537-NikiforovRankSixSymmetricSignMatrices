@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The registered proposition is that there exists a matrix in $S_6$.",
+      "id": "existence",
+      "lean_fragment": "∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "real symmetric $n\\times n$ matrices",
+      "id": "symmetry",
+      "lean_fragment": "A.IsSymm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every entry, including every diagonal entry, lies in $\\{-1,1\\}$.",
+      "id": "sign-entries",
+      "lean_fragment": "∀ i j, A i j = 1 ∨ A i j = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly six are nonzero",
+      "id": "rank-six",
+      "lean_fragment": "A.rank = 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly six are nonzero and all six have the same value.",
+      "id": "flat-singular-spectrum",
+      "lean_fragment": "∃ s : ℝ, 0 < s ∧ ∀ i : Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count the singular values with multiplicity as the nonnegative square roots of the eigenvalues of $A^{\\mathsf T}A$.",
+      "id": "gram-singular-values",
+      "lean_fragment": "let σ := Real.sqrt ((Matrix.posSemidef_conjTranspose_mul_self A).isHermitian.eigenvalues i)\n      σ = 0 ∨ σ = s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33f32a4a765cff85718fe5b9ae2ea32fe7235b25",
+  "reading": {
+    "en": {
+      "contribution": "This proposition asks whether any finite real symmetric sign matrix has exactly six nonzero singular values that are all equal. Such a matrix attains the bound σ₆(A) = n/√6.",
+      "credit": "Vladimir Nikiforov posed Question 2.20 in Extrema of graph eigenvalues, arXiv:1502.00359v1, and restated it as Question 3.12 of arXiv:1510.02850v2. TrureTuring contributors later gave the formal refutation in D5.S3.Quantum.Schatten.NikiforovS6.result.",
+      "motivation": "The equality case in the sixth-singular-value upper bound asks how far the flat spectra of symmetric Hadamard matrices extend to other ranks.",
+      "statement": "Determine whether $S_6$ is empty, as asked in Question 2.20. The registered proposition is that there exists a matrix in $S_6$.",
+      "title": "Existence of rank-six symmetric sign matrices (Nikiforov’s Question 2.20)"
+    },
+    "zh": {
+      "contribution": "登记命题询问任意有限阶的实对称符号矩阵中，是否存在恰有六个且全部相等的非零奇异值的矩阵。这等价于第六大奇异值达到 n/√6。",
+      "credit": "弗拉基米尔·尼基福罗夫在 arXiv:1502.00359v1 的问题 2.20 提出此问，并在 arXiv:1510.02850v2 的问题 3.12 重述。TrureTuring 贡献者后续给出形式化否证 D5.S3.Quantum.Schatten.NikiforovS6.result。",
+      "motivation": "第六大奇异值的取等情形刻画了对称 Hadamard 矩阵的等模奇异谱在秩为六时能否出现。",
+      "statement": "问题 2.20 询问 $S_6$ 是否为空。登记命题为 $S_6$ 中存在矩阵。",
+      "title": "秩为六的对称符号矩阵的存在性（尼基福罗夫问题 2.20）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225428-F537-NikiforovRankSixSymmetricSignMatrices",
+  "review_scope": {
+    "boundary_cases": "At n < 6, including n = 0, the rank bound excludes a witness. The source admits n = 6 and every larger finite order at the level of quantification. Diagonal entries have the same two sign options as other entries.",
+    "correspondence": {
+      "conclusion": "Determine whether S₆ is empty. The registered proposition asserts S₆ nonempty.",
+      "correspondence": "For a square real matrix, conjugate transpose is transpose and the indexed Hermitian eigenvalues of AᵀA include multiplicities. Positive semidefiniteness makes these eigenvalues nonnegative. The kernels of AᵀA and A coincide by the squared Euclidean norm, and an orthonormal eigenbasis then identifies their common rank with the count of nonzero singular values. Every sign entry has square one, so a flat rank-six spectrum satisfies 6s² = tr(AᵀA) = n² and s = n/√6. Conversely, Proposition 2.14 gives the six equal positive singular values and hence rank six for each member of S₆.",
+      "definitions": "Sₖ consists of symmetric sign matrices with kth largest singular value equal to n/√k.",
+      "hypotheses": "Finite real square matrices of any order n ≥ 6, with symmetry and each entry equal to +1 or −1.",
+      "reviewer": "site-review-GfErgIog9-zdniJsT1cDpGo-GXscOCmiy2lVk4xum_A",
+      "scope": "The target is precisely the rank-six existence decision. The all-rank classification in Problem 2.16, the rank-ten case next to Question 2.20, and the graph Ky Fan Conjecture 4.7 are separate. Question 3.12 of arXiv:1510.02850v2, pp. 25–26, repeats the rank-six decision.",
+      "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1 (2 February 2015), §2.4, definition and Proposition 2.14 on p. 8 and Question 2.20 on p. 9. “Is S₆ empty?” https://arxiv.org/html/1502.00359v1#S2.Thmtheorem20"
+    },
+    "dependencies": "Proposition 2.14, the spectral theorem for real symmetric matrices, rank-nullity and the trace of the Gram matrix. In Lean the target uses Matrix.IsSymm, Matrix.rank, Mathlib positive semidefiniteness and Real.sqrt.",
+    "domains": "Finite natural orders, square matrices over ℝ indexed on both axes by Fin n, and a common positive real singular value.",
+    "nonvacuity": "The comparison class is substantive. For example, symmetric sign matrices of rank six exist: 2I − J of order six has eigenvalues 2 with multiplicity five and −4 with multiplicity one and therefore misses the flatness requirement.",
+    "preparer": "site-publication-33f32a4a765cff85718fe5b9ae2ea32fe7235b25",
+    "reviewer": "site-review-GfErgIog9-zdniJsT1cDpGo-GXscOCmiy2lVk4xum_A",
+    "source_sha256": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6",
+    "target_digest": "edca39ad9bb5924041b5ed3479cc6f8e74e96917d8531281ba94f1adb4e723c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "arXiv:1502.00359v1, §2.4, Question 2.20, printed and PDF p. 9. The definition and Proposition 2.14 are on p. 8. Problem 2.16 on p. 8 asks for all ranks with nonempty classes.",
+    "path": "README.md",
+    "prior_credit": "Vladimir Nikiforov posed Question 2.20 in 2015 and restated it as Question 3.12 in arXiv:1510.02850v2. TrureTuring contributors established the nonexistence result in Lean using a spectral reduction and an exhaustive check of normalized cores.",
+    "revision": "33f32a4a765cff85718fe5b9ae2ea32fe7235b25",
+    "sha256": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6"
+  },
+  "source_digest": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6",
+  "sources": {
+    "README.md": {
+      "sha256": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.Algebra.Order.Star.Real\n\n/-- The existence statement in Nikiforov's Question 2.20. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    A.IsSymm ∧\n    (∀ i j, A i j = 1 ∨ A i j = -1) ∧\n    A.rank = 6 ∧\n    ∃ s : ℝ, 0 < s ∧ ∀ i : Fin n,\n      let σ := Real.sqrt ((Matrix.posSemidef_conjTranspose_mul_self A).isHermitian.eigenvalues i)\n      σ = 0 ∨ σ = s\n",
+    "state": "preparing",
+    "target_digest": "edca39ad9bb5924041b5ed3479cc6f8e74e96917d8531281ba94f1adb4e723c2"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n < 6, including n = 0, the rank bound excludes a witness. The source admits n = 6 and every larger finite order at the level of quantification. Diagonal entries have the same two sign options as other entries.",
+      "clause": "existence",
+      "conclusion": "The positive existence statement is phrased as S₆ nonempty.",
+      "definitions": "The class S₆ ranges over matrices of different orders.",
+      "dependencies": "Question 2.20 asks whether S₆ is empty. Negating the Lean target expresses emptiness.",
+      "hypotheses": "Square axes are both indexed by Fin n.",
+      "nonvacuity": "The comparison class is substantive. For example, symmetric sign matrices of rank six exist: 2I − J of order six has eigenvalues 2 with multiplicity five and −4 with multiplicity one and therefore misses the flatness requirement.",
+      "quantifiers": "Existential quantification over one order and one matrix.",
+      "scope_and_credit": "Nikiforov asks the decision in 2015 and repeats it as Question 3.12 in 2016.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both diagonal signs are admitted.",
+      "clause": "symmetry",
+      "conclusion": "The selected witness satisfies Aᵀ = A.",
+      "definitions": "Over the reals, symmetry means Aᵀ = A.",
+      "dependencies": "The §2.4 definition requires symmetry.",
+      "hypotheses": "There is no additional regularity or fixed diagonal hypothesis in the class definition.",
+      "nonvacuity": "Symmetric sign matrices include J and 2I − J.",
+      "quantifiers": "Symmetry applies to the entire matrix bound by the existential.",
+      "scope_and_credit": "This is Nikiforov’s symmetric class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Choosing i = j includes the diagonal.",
+      "clause": "sign-entries",
+      "conclusion": "All entries of the witness are signs.",
+      "definitions": "An entry is a real number equal to +1 or −1.",
+      "dependencies": "The §2.4 sign class and the Frobenius norm computation use the same sign domain.",
+      "hypotheses": "There is one sign constraint for each position.",
+      "nonvacuity": "J and 2I − J both satisfy the sign constraint.",
+      "quantifiers": "Both indices vary over all of Fin n.",
+      "scope_and_credit": "Nikiforov’s sign condition covers the whole matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n < 6, including n = 0, the rank bound excludes a witness. The source admits n = 6 and every larger finite order at the level of quantification. Diagonal entries have the same two sign options as other entries.",
+      "clause": "rank-six",
+      "conclusion": "Exactly six singular values of the witness are nonzero.",
+      "definitions": "Rank gives the number of nonzero singular values with multiplicity by the Gram kernel identity and spectral theorem.",
+      "dependencies": "Proposition 2.14 gives six positive values and zero remaining values.",
+      "hypotheses": "For a square matrix of order n, rank is at most n, so the literal rank condition forces n ≥ 6.",
+      "nonvacuity": "The comparison class is substantive. For example, symmetric sign matrices of rank six exist: 2I − J of order six has eigenvalues 2 with multiplicity five and −4 with multiplicity one and therefore misses the flatness requirement.",
+      "quantifiers": "The rank condition applies at each potential witness order.",
+      "scope_and_credit": "Nikiforov fixes k = 6 in Question 2.20, within the class definition for arbitrary k in §2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 there are no trailing zero singular values. For n > 6 there are n−6 zeros.",
+      "clause": "flat-singular-spectrum",
+      "conclusion": "Trace gives s = n/√6 and Proposition 2.14 identifies membership in S₆.",
+      "definitions": "Every singular value is either zero or the common s.",
+      "dependencies": "Proposition 2.14 and tr(AᵀA) = n².",
+      "hypotheses": "The Gram eigenvalues are nonnegative and rank six gives six nonzeros.",
+      "nonvacuity": "The rank and flatness requirements together express the equality case in the singular-value upper bound.",
+      "quantifiers": "One positive real s is shared by every eigenvalue index for the same witness.",
+      "scope_and_credit": "The equivalence follows from Nikiforov’s Proposition 2.14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity is counted even when the eigenvalues repeat or are zero.",
+      "clause": "gram-singular-values",
+      "conclusion": "Every singular value is zero or the positive common value.",
+      "definitions": "AᴴA = AᵀA over ℝ, and Real.sqrt gives the singular value at the index.",
+      "dependencies": "Mathlib positive semidefinite Gram construction and Hermitian eigenvalue indexing.",
+      "hypotheses": "The Gram matrix is positive semidefinite and Hermitian.",
+      "nonvacuity": "A Gram spectral basis lists one eigenvalue per dimension.",
+      "quantifiers": "The condition ranges over all n eigenvalues indexed by Fin n.",
+      "scope_and_credit": "This is the standard singular-value definition used in both versions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e4b99a69c90d12bc14ee7be668b3bfc0a793035e9af4de5f8c80f35192692e9",
+  "repository": "lean4human/L4H-20261208-225428-F537-NikiforovRankSixSymmetricSignMatrices",
+  "reviewer_operation": "site-review-GfErgIog9-zdniJsT1cDpGo-GXscOCmiy2lVk4xum_A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1 (2 February 2015), §2.4, definition and Proposition 2.14 on p. 8 and Question 2.20 on p. 9. For a square real matrix, conjugate transpose is transpose and the indexed Hermitian eigenvalues of AᵀA include multiplicities. Positive semidefiniteness makes these eigenvalues nonnegative. The kernels of AᵀA and A coincide by the squared Euclidean norm, and an orthonormal eigenbasis then identifies their common rank with the count of nonzero singular values. Every sign entry has square one, so a flat rank-six spectrum satisfies 6s² = tr(AᵀA) = n² and s = n/√6. Conversely, Proposition 2.14 gives the six equal positive singular values and hence rank six for each member of S₆. The target is precisely the rank-six existence decision. The all-rank classification in Problem 2.16, the rank-ten case next to Question 2.20, and the graph Ky Fan Conjecture 4.7 are separate. Question 3.12 of arXiv:1510.02850v2, pp. 25–26, repeats the rank-six decision. The English and Chinese publication fields and the frozen repository manuscript express this same decision.",
+  "source_digest": "186abe0f5294641936c4ef0e0e9acb4fa3514fc622ef0ccb0dcaded580328de6",
+  "target_id": "proposition"
+}
